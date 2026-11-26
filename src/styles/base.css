@@ -1,0 +1,88 @@
+/* Основа: шрифт, сброс, общие правила.
+   Отступы кратны 4 px. Скругления: 18 поля, 24 карточки, 32 шторки и капсулы. */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* На iPhone, iPad и Mac — родной шрифт Apple, на остальных устройствах — Inter из проекта */
+  --sans: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --tabs: 74px;
+  --fo: 0.2;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--base); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: radial-gradient(120% 50vh at 100% 100%, var(--base2), transparent 70%), linear-gradient(180deg, var(--card), var(--base) 46vh) no-repeat var(--base);
+  background-attachment: fixed;
+  font: 400 17px/1.35 var(--sans);
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
+button:disabled { opacity: 0.5; cursor: default; }
+a { color: var(--acc); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible, .sheet:focus-visible { outline: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mut { color: var(--ink2); }
+.num { font-variant-numeric: tabular-nums; }
+.up { color: var(--done); font-weight: 600; }
+.dn { color: var(--late); font-weight: 600; }
+
+.ic {
+  width: 24px; height: 24px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.ic .duo { fill: currentColor; fill-opacity: var(--fo); }
+.ic .solid { fill: currentColor; }
+
+/* Стекло */
+.frost {
+  background: linear-gradient(180deg, var(--gl), transparent 55%), var(--g3);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: 0 0 0 0.5px var(--edge), 0 16px 34px -16px var(--sh);
+}
+.frost::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(150deg, var(--rim-a), var(--rim-b) 42%, var(--rim-b) 62%, var(--rim-a));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.tint {
+  color: #fff;
+  background: linear-gradient(170deg, rgba(var(--ft), 0.95), rgba(var(--fb), 0.98));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 26px -14px rgba(var(--fb), 0.75);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .frost { background: var(--g2); } }
+@media (prefers-contrast: more) { .frost { background: var(--g2); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+:root[data-solid='1'] .frost { background: var(--g2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tap { transition: transform 0.16s ease; }
+  .tap:active { transform: scale(0.97); }
+  .enter { animation: enter 0.22s ease-out; }
+  .rise { animation: rise 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.06); }
+  .fade { animation: fade 0.2s ease-out; }
+  .pop { animation: pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
+  @keyframes enter { from { transform: translateX(12px); opacity: 0.75; } to { transform: none; opacity: 1; } }
+  @keyframes rise { from { transform: translateY(28px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { from { transform: scale(0.6); } to { transform: none; } }
+}
